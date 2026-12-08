@@ -1482,11 +1482,14 @@
   <div id="card-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
     <div class="bg-white dark:bg-brand-surface border border-rose-200 dark:border-[#3A272B] rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="flex items-center justify-between px-6 py-4 border-b border-rose-100 dark:border-[#2E1F22] bg-brand-blush/50 dark:bg-brand-elevated/70">
-        <div class="flex items-center gap-2.5 min-w-0">
+        <div class="flex items-center gap-2.5 min-w-0 flex-1">
           <span id="modal-badge" class="px-2.5 py-1 rounded-md bg-brand-crimson text-white text-xs font-mono font-bold shrink-0">CARD</span>
-          <h3 id="modal-title" class="text-lg sm:text-xl font-black text-brand-ink dark:text-white truncate"></h3>
+          <div class="min-w-0 flex-1">
+            <h3 id="modal-title" class="text-lg sm:text-xl font-black text-brand-ink dark:text-white truncate"></h3>
+            <p id="modal-subtitle" class="text-xs text-stone-500 dark:text-brand-stone/75 truncate mt-0.5"></p>
+          </div>
         </div>
-        <button type="button" onclick="closeCardModal()" aria-label="Close" class="p-2 rounded-xl text-stone-500 hover:text-brand-crimson cursor-pointer">
+        <button type="button" onclick="closeCardModal()" aria-label="Close" class="p-2 rounded-xl text-stone-500 hover:text-brand-crimson cursor-pointer shrink-0">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
           </svg>
@@ -1514,6 +1517,18 @@
               <span id="modal-r18-badge" class="hidden r18-glow-badge px-2.5 py-0.5 rounded-full text-[10px] font-mono font-black tracking-wider">R18</span>
               <div id="modal-tags" class="flex flex-wrap gap-1.5"></div>
             </div>
+
+            <!-- 站長模式專屬：角卡分類／R18／標籤樣式管理列 -->
+            <div id="modal-admin-meta-bar" class="hidden p-3 rounded-2xl bg-brand-blush/55 dark:bg-brand-elevated/80 border border-rose-200/80 dark:border-[#3A282C] space-y-2 text-xs">
+              <div class="text-[11px] font-mono font-bold text-brand-crimson dark:text-brand-crimsonSoft">⚙️ 角卡分類與標籤設定</div>
+              <div class="flex items-center gap-1.5">
+                <select id="modal-category-select" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-xl bg-white dark:bg-brand-night border border-rose-200 dark:border-[#3A282C] text-xs font-semibold text-brand-ink dark:text-white cursor-pointer"></select>
+                <button id="modal-r18-toggle-btn" type="button" class="px-2.5 py-1.5 rounded-xl text-xs font-bold shrink-0 cursor-pointer transition-all">+ R18</button>
+              </div>
+              <button id="modal-tag-editor-btn" type="button" class="w-full px-3 py-1.5 rounded-xl bg-brand-blush hover:bg-brand-crimson hover:text-white dark:bg-brand-crimson/20 text-brand-crimson dark:text-brand-crimsonSoft border border-brand-crimson/35 text-xs font-bold cursor-pointer transition-colors">
+                🏷 改標籤／顏色／表情
+              </button>
+            </div>
           </div>
 
           <div class="md:col-span-7 space-y-4">
@@ -1527,16 +1542,20 @@
               <p id="modal-author-intro" class="whitespace-pre-line text-stone-700 dark:text-brand-stone/90 leading-relaxed text-sm"></p>
             </div>
 
-            <div id="modal-attachments-section" class="p-4 rounded-2xl bg-brand-blush/40 dark:bg-brand-elevated/80 border border-rose-200/80 dark:border-[#3A282C]">
+            <!-- 站長模式專屬：附屬文字檔上傳與自訂檔名管理（下載按鈕已移至視窗最下方與 PNG 並列） -->
+            <div id="modal-attachments-section" class="hidden p-4 rounded-2xl bg-brand-blush/40 dark:bg-brand-elevated/80 border border-rose-200/80 dark:border-[#3A282C]">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                <h4 data-t="modal_attach_heading" class="text-xs font-mono font-bold uppercase tracking-wider text-brand-crimson dark:text-brand-crimsonSoft">
-                  附屬文字檔下載 (TXT / MD / JSON)
+                <h4 id="modal-attach-admin-heading" class="text-xs font-mono font-bold uppercase tracking-wider text-brand-crimson dark:text-brand-crimsonSoft">
+                  附屬文字檔管理 (TXT / MD / JSON)
                 </h4>
-                <button id="modal-add-text-btn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-white dark:bg-brand-surface border border-dashed border-brand-crimson/50 text-[11px] font-bold text-brand-crimson cursor-pointer">
-                  + 掛載文字檔
+                <button id="modal-add-text-btn" type="button" class="px-2.5 py-1 rounded-lg bg-brand-crimson hover:bg-brand-crimsonDark text-white text-[11px] font-bold cursor-pointer">
+                  + 上傳文字檔
                 </button>
               </div>
-              <div id="modal-attachments-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+              <p id="modal-attach-admin-hint" class="text-[11px] text-stone-500 dark:text-brand-stone/70 mb-2.5">
+                可分開設定「按鈕顯示檔名（粉色框）」與「上傳／更換實體檔案」，前台下載鈕會顯示在視窗最下方與 PNG 按鈕並列。
+              </p>
+              <div id="modal-attachments-list" class="space-y-2"></div>
             </div>
 
             <!-- 同角卡多開場白／不同背景設定切換列 -->
@@ -1608,16 +1627,19 @@
         </details>
       </div>
 
-      <div class="px-6 py-4 border-t border-rose-100 dark:border-[#2E1F22] bg-stone-50 dark:bg-brand-elevated/50 flex flex-col sm:flex-row items-center justify-end gap-3">
+      <div class="px-6 py-4 border-t border-rose-100 dark:border-[#2E1F22] bg-stone-50 dark:bg-brand-elevated/50 flex flex-col sm:flex-row flex-wrap items-center justify-between gap-2.5">
         <button type="button" onclick="closeCardModal()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-white dark:bg-brand-surface text-stone-700 dark:text-brand-stone text-xs sm:text-sm font-semibold border border-rose-200/70 dark:border-[#362428] cursor-pointer">
           <span data-t="modal_close_btn">關閉視窗</span>
         </button>
-        <button id="modal-download-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-brand-crimson hover:bg-brand-crimsonDark text-white text-xs sm:text-sm font-bold shadow-crimson-subtle cursor-pointer">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span data-t="modal_download_label">下載 SillyTavern PNG</span>
-        </button>
+        <div class="w-full sm:w-auto flex flex-wrap items-center justify-end gap-2">
+          <div id="modal-footer-text-downloads" class="flex flex-wrap items-center justify-end gap-2"></div>
+          <button id="modal-download-btn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-brand-crimson hover:bg-brand-crimsonDark text-white text-xs sm:text-sm font-bold shadow-crimson-subtle cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span data-t="modal_download_label">下載 SillyTavern PNG</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -2655,11 +2677,13 @@
     const customImageNames = {};
     const selectedImageSlot = {};
     const customTextFiles = {};
+    const customTextFileBlobs = {}; // { [fileId]: Blob }
     const customArtworkMediaUrls = {};
     const customArtworkMediaTypes = {};
     const customArtworkGallery = {}; // { [artId]: [{ id, url, mime, name }] }
     const selectedArtworkSlide = {}; // { [artId]: number }
     const selectedCardVariant = {};  // { [cardId]: number }
+    let draggingArtSlideIdx = null;
 
     let activeCardFilter = 'all';
     let cardSearchQuery = '';
@@ -2990,6 +3014,13 @@
       document.querySelectorAll('[data-t]').forEach(el => {
         const key = el.getAttribute('data-t');
         el.textContent = t(key);
+
+        if (el.closest('[data-no-inline-edit="true"]')) {
+          el.removeAttribute('contenteditable');
+          el.removeAttribute('title');
+          el.classList.remove('admin-editable-active', 'admin-btn-editable-hint');
+          return;
+        }
 
         const insideInteractive = isInteractiveAncestor(el);
         el.classList.remove('admin-editable-active', 'admin-btn-editable-hint');
@@ -4645,6 +4676,7 @@
       updateCardCounts();
       renderCardsGrid();
       applyCardFilters();
+      if (currentModalCardId === cardId) openCardModal(cardId);
       showToast(uiMsg('已變更角卡分類！', 'Card category updated!'), 'success');
     }
 
@@ -4699,10 +4731,64 @@
 
     function getItemTextFiles(item) {
       if (!item) return [];
-      const base = item.textFiles || [];
+      const ovList = cardTextOverrides[item.id]?.meta?.textFiles;
+      if (Array.isArray(ovList)) {
+        return ovList.map((f, idx) => {
+          const fileId = f.id || `${item.id}_tf_${idx}`;
+          const blob = customTextFileBlobs[fileId] || f.customBlob || null;
+          return { ...f, id: fileId, customBlob: blob };
+        });
+      }
+      const base = (item.textFiles || []).map((f, idx) => {
+        const fileId = f.id || `${item.id}_base_${idx}`;
+        return { ...f, id: fileId, customBlob: customTextFileBlobs[fileId] || f.customBlob || null };
+      });
       const baseNames = new Set(base.map(f => f.fileName).filter(Boolean));
-      const extras = (customTextFiles[item.id] || []).filter(f => !f.fileName || !baseNames.has(f.fileName));
+      const extras = (customTextFiles[item.id] || [])
+        .filter(f => !f.fileName || !baseNames.has(f.fileName))
+        .map((f, idx) => {
+          const fileId = f.id || `${item.id}_extra_${idx}`;
+          return { ...f, id: fileId, customBlob: customTextFileBlobs[fileId] || f.customBlob || null };
+        });
       return [...base, ...extras];
+    }
+
+    function persistCardTextFiles(cardId, filesList) {
+      const normalized = (filesList || []).map((f, idx) => {
+        const fileId = f.id || `${cardId}_tf_${Date.now()}_${idx}`;
+        if (f.customBlob) customTextFileBlobs[fileId] = f.customBlob;
+        const copy = {
+          id: fileId,
+          label: f.label ?? '',
+          ext: (f.ext || 'TXT').toUpperCase(),
+          fileName: f.fileName || '',
+          filePath: f.filePath || '',
+          fallbackType: f.fallbackType || '',
+          fallbackContent: f.fallbackContent || '',
+          isCustomLabel: !!f.isCustomLabel
+        };
+        return copy;
+      });
+      setCardMetaField(cardId, 'textFiles', normalized);
+      delete customTextFiles[cardId];
+      const item = CHARACTER_CARDS.find(x => x.id === cardId);
+      if (item) {
+        item.textFiles = normalized.map(f => ({ ...f, customBlob: customTextFileBlobs[f.id] || null }));
+        if (item.isCustomCreated) saveCustomCardsMeta();
+      }
+    }
+
+    function getTextFileDownloadName(f, item) {
+      const ext = (f?.ext || 'TXT').toLowerCase().replace(/[^a-z0-9]/g, '') || 'txt';
+      const customLabel = (f?.label || '').trim();
+      if (customLabel) {
+        const safeBase = customLabel.replace(/[\\/:*?"<>|]+/g, '_').trim();
+        if (safeBase) {
+          return safeBase.toLowerCase().endsWith('.' + ext) ? safeBase : `${safeBase}.${ext}`;
+        }
+      }
+      if (f?.fileName) return f.fileName;
+      return `${item?.id || 'card'}.${ext}`;
     }
 
     function shouldShowImageSwitcher(item) {
@@ -4756,7 +4842,7 @@
       const info = getActiveImageInfo(item);
 
       if (switcherWrap && switcherEl) {
-        const show = shouldShowImageSwitcher(item);
+        const show = !isAdminMode && shouldShowImageSwitcher(item);
         switcherWrap.classList.toggle('hidden', !show);
         if (show) switcherEl.innerHTML = buildImageSwitcherHTML(item);
       }
@@ -4821,6 +4907,23 @@
       if (picker) { picker.value = ''; picker.click(); }
     }
 
+    function renameTextFileLabel(cardId, idx, newLabel) {
+      if (!isAdminMode) return;
+      const item = CHARACTER_CARDS.find(x => x.id === cardId);
+      if (!item) return;
+      const files = getItemTextFiles(item);
+      if (!files[idx]) return;
+      const trimmed = (newLabel || '').trim();
+      files[idx].label = trimmed || files[idx].fileName || uiMsg('文字檔', 'Text File');
+      files[idx].isCustomLabel = true;
+      persistCardTextFiles(cardId, files);
+      const footerEl = document.getElementById('modal-footer-text-downloads');
+      if (footerEl && currentModalCardId === cardId) {
+        const refreshed = getItemTextFiles(item);
+        footerEl.innerHTML = refreshed.map((f, i) => buildTextFileFooterButtonHTML(item.id, f, i)).join('');
+      }
+    }
+
     async function replaceTextFileAt(cardId, idx, file) {
       if (!isAdminMode || !file) return;
       const item = CHARACTER_CARDS.find(x => x.id === cardId);
@@ -4828,39 +4931,45 @@
       const parts = file.name.split('.');
       const ext = parts.length > 1 ? parts.pop().toUpperCase().slice(0, 5) : 'TXT';
       const base = parts.join('.') || file.name;
-      const label = base.length > 14 ? base.slice(0, 14) + '…' : base;
+      const defaultLabel = base.length > 20 ? base.slice(0, 20) + '…' : base;
 
-      const presetLen = Array.isArray(item.textFiles) ? item.textFiles.length : 0;
-      if (idx < presetLen) {
-        item.textFiles[idx] = { label, ext, fileName: file.name, customBlob: file };
-      } else {
-        const cIdx = idx - presetLen;
-        if (!customTextFiles[cardId]) customTextFiles[cardId] = [];
-        customTextFiles[cardId][cIdx] = { label, ext, fileName: file.name, customBlob: file };
-      }
-      const key = `${cardId}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-      await idbPut(STORES.CARD_FILES, { key, itemId: cardId, label, ext, fileName: file.name, blob: file });
-      if (item.isCustomCreated) saveCustomCardsMeta();
-      renderCardsGrid();
-      applyCardFilters();
+      const files = getItemTextFiles(item);
+      const existing = files[idx] || {};
+      const keptLabel = (existing.label || '').trim() ? existing.label : defaultLabel;
+      const fileId = existing.id || `${cardId}_tf_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+
+      let textContent = '';
+      try { textContent = await file.text(); } catch (e) {}
+
+      customTextFileBlobs[fileId] = file;
+      files[idx] = {
+        id: fileId,
+        label: keptLabel,
+        isCustomLabel: !!existing.isCustomLabel,
+        ext,
+        fileName: file.name,
+        filePath: '',
+        fallbackType: '',
+        fallbackContent: textContent,
+        customBlob: file
+      };
+      await idbPut(STORES.CARD_FILES, { key: fileId, itemId: cardId, label: keptLabel, ext, fileName: file.name, blob: file });
+      persistCardTextFiles(cardId, files);
       if (currentModalCardId === cardId) openCardModal(cardId);
-      showToast(uiMsg(`已替換文字檔為「${file.name}」！`, `Replaced text file with "${file.name}"!`), 'success');
+      showToast(uiMsg(`已更換檔案為「${file.name}」（顯示檔名維持「${keptLabel}」）`, `Replaced file with "${file.name}" (label: "${keptLabel}")`), 'success');
     }
 
     async function deleteTextFile(cardId, idx) {
       if (!isAdminMode) return;
       const item = CHARACTER_CARDS.find(x => x.id === cardId);
       if (!item) return;
-      const presetLen = Array.isArray(item.textFiles) ? item.textFiles.length : 0;
-      if (idx < presetLen) {
-        item.textFiles.splice(idx, 1);
-      } else {
-        const cIdx = idx - presetLen;
-        if (customTextFiles[cardId]) customTextFiles[cardId].splice(cIdx, 1);
+      const files = getItemTextFiles(item);
+      const removed = files.splice(idx, 1)[0];
+      if (removed?.id) {
+        delete customTextFileBlobs[removed.id];
+        try { await idbDelete(STORES.CARD_FILES, removed.id); } catch (e) {}
       }
-      if (item.isCustomCreated) saveCustomCardsMeta();
-      renderCardsGrid();
-      applyCardFilters();
+      persistCardTextFiles(cardId, files);
       if (currentModalCardId === cardId) openCardModal(cardId);
       showToast(uiMsg('已刪除該文字檔。', 'Text file removed.'), 'info');
     }
@@ -4889,19 +4998,35 @@
 
     async function attachCustomTextFileToCard(itemId, file) {
       if (!isAdminMode || !file) return;
+      const item = CHARACTER_CARDS.find(x => x.id === itemId);
+      if (!item) return;
       const parts = file.name.split('.');
       const ext = parts.length > 1 ? parts.pop().toUpperCase().slice(0, 5) : 'TXT';
       const base = parts.join('.') || file.name;
-      const label = base.length > 14 ? base.slice(0, 14) + '…' : base;
-      if (!customTextFiles[itemId]) customTextFiles[itemId] = [];
-      customTextFiles[itemId].push({ label, ext, fileName: file.name, customBlob: file });
+      const label = base.length > 20 ? base.slice(0, 20) + '…' : base;
+      const fileId = `${itemId}_tf_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
 
-      const key = `${itemId}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-      await idbPut(STORES.CARD_FILES, { key, itemId, label, ext, fileName: file.name, blob: file });
-      renderCardsGrid();
-      applyCardFilters();
+      let textContent = '';
+      try { textContent = await file.text(); } catch (e) {}
+
+      const files = getItemTextFiles(item);
+      customTextFileBlobs[fileId] = file;
+      files.push({
+        id: fileId,
+        label,
+        isCustomLabel: false,
+        ext,
+        fileName: file.name,
+        filePath: '',
+        fallbackType: '',
+        fallbackContent: textContent,
+        customBlob: file
+      });
+
+      await idbPut(STORES.CARD_FILES, { key: fileId, itemId, label, ext, fileName: file.name, blob: file });
+      persistCardTextFiles(itemId, files);
       if (currentModalCardId === itemId) openCardModal(itemId);
-      showToast(uiMsg(`已掛載文字檔「${file.name}」！`, `Attached ${file.name}!`), 'success');
+      showToast(uiMsg(`已上傳文字檔「${file.name}」！可在粉色欄位自訂下載按鈕檔名。`, `Attached "${file.name}"! Edit display name in the pink field.`), 'success');
     }
 
     function openAddCardModal() {
@@ -5110,29 +5235,79 @@
       });
     }
 
-    function buildTextFileChipHTML(cardId, fileObj, idx) {
-      const extColor = fileObj.ext === 'JSON'
-        ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200'
-        : (fileObj.ext === 'MD'
-          ? 'bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-200'
-          : 'bg-brand-blush text-brand-crimson dark:bg-brand-crimson/25 dark:text-brand-crimsonSoft');
+    function getTextFileExtBadgeClass(ext) {
+      return ext === 'JSON'
+        ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/45 dark:text-amber-200'
+        : (ext === 'MD'
+          ? 'bg-sky-100 text-sky-800 dark:bg-sky-900/45 dark:text-sky-200'
+          : 'bg-brand-blush text-brand-crimson dark:bg-brand-crimson/30 dark:text-brand-crimsonSoft');
+    }
+
+    function buildTextFileFooterButtonHTML(cardId, fileObj, idx) {
+      const ext = (fileObj.ext || 'TXT').toUpperCase();
+      const extColor = getTextFileExtBadgeClass(ext);
+      const displayName = (fileObj.label || '').trim() || fileObj.fileName || uiMsg('文字檔', 'Text File');
       return `
-        <div class="inline-flex items-center rounded-lg bg-white dark:bg-brand-elevated border border-rose-200/75 dark:border-[#3A282C] overflow-hidden">
-          <button
-            type="button"
-            onclick="event.stopPropagation(); downloadTextFile('${cardId}', ${idx})"
-            title="${escapeHtml(fileObj.fileName || fileObj.label)}"
-            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 hover:bg-brand-blush dark:hover:bg-[#3A282C] text-[11px] font-semibold text-brand-ink dark:text-brand-stone transition-colors cursor-pointer"
-          >
-            <span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold ${extColor}">${escapeHtml(fileObj.ext || 'TXT')}</span>
-            <span class="truncate max-w-[110px]">${escapeHtml(fileObj.label || fileObj.fileName)}</span>
-          </button>
-          ${isAdminMode ? `
-            <button type="button" onclick="event.stopPropagation(); triggerReplaceTextFile('${cardId}', ${idx})" title="${uiMsg('替換此檔案（開啟選檔視窗）', 'Replace file')}" class="px-1.5 py-1.5 text-[10px] font-bold text-brand-crimson dark:text-brand-crimsonSoft hover:bg-brand-blush dark:hover:bg-[#3A282C] border-l border-rose-200/60 dark:border-[#3A282C] cursor-pointer">↻</button>
-            <button type="button" onclick="event.stopPropagation(); deleteTextFile('${cardId}', ${idx})" title="${uiMsg('刪除此檔案', 'Delete file')}" class="px-1.5 py-1.5 text-[10px] font-bold text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 border-l border-rose-200/60 dark:border-[#3A282C] cursor-pointer">✕</button>
-          ` : ''}
+        <button
+          type="button"
+          onclick="event.stopPropagation(); downloadTextFile('${cardId}', ${idx})"
+          title="${escapeHtml(displayName)} (${escapeHtml(fileObj.fileName || ext)})"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-brand-surface hover:bg-brand-blush dark:hover:bg-[#3A282C] border border-rose-200 dark:border-brand-crimson/45 text-brand-ink dark:text-white text-xs sm:text-sm font-bold shadow-xs transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-brand-crimson dark:text-brand-crimsonSoft shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="px-1.5 py-0.5 rounded text-[10px] font-mono font-black ${extColor} shrink-0">${escapeHtml(ext)}</span>
+          <span class="truncate max-w-[160px]">${escapeHtml(displayName)}</span>
+        </button>
+      `;
+    }
+
+    function buildTextFileAdminRowHTML(cardId, fileObj, idx) {
+      const ext = (fileObj.ext || 'TXT').toUpperCase();
+      const extColor = getTextFileExtBadgeClass(ext);
+      const displayName = fileObj.label ?? '';
+      const boundSource = fileObj.fileName
+        ? fileObj.fileName
+        : (fileObj.fallbackType ? uiMsg('自動產生設定檔（尚未自訂上傳）', 'Auto-generated (no file uploaded yet)') : uiMsg('尚未上傳檔案', 'No file uploaded'));
+      return `
+        <div class="p-2.5 rounded-xl bg-white dark:bg-brand-surface border border-rose-200/80 dark:border-[#3A282C] space-y-2">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+            <label class="flex-1 min-w-0 flex items-center gap-1.5">
+              <span class="text-[10px] font-bold text-brand-crimson dark:text-brand-crimsonSoft shrink-0">${uiMsg('顯示檔名', 'Label')}</span>
+              <input
+                type="text"
+                value="${escapeHtml(displayName)}"
+                placeholder="${uiMsg('設定下載按鈕名稱（例如：角卡設定檔）', 'Button display name...')}"
+                oninput="renameTextFileLabel('${cardId}', ${idx}, this.value)"
+                onclick="event.stopPropagation()"
+                class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-rose-50/90 dark:bg-brand-crimson/15 border border-rose-300 dark:border-brand-crimson/55 focus:border-brand-crimson text-xs font-bold text-brand-ink dark:text-white focus:outline-none"
+              />
+            </label>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onclick="event.stopPropagation(); triggerReplaceTextFile('${cardId}', ${idx})"
+                class="px-2.5 py-1.5 rounded-lg bg-brand-blush hover:bg-brand-crimson hover:text-white dark:bg-brand-elevated dark:hover:bg-brand-crimson text-brand-crimson dark:text-brand-crimsonSoft border border-brand-crimson/35 text-[11px] font-bold cursor-pointer transition-colors"
+              >📂 ${uiMsg('上傳／更換檔案', 'Upload / Replace')}</button>
+              <button
+                type="button"
+                onclick="event.stopPropagation(); deleteTextFile('${cardId}', ${idx})"
+                title="${uiMsg('刪除此文字檔', 'Delete file')}"
+                class="px-2 py-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/50 hover:bg-rose-600 hover:text-white text-rose-500 border border-rose-200 dark:border-rose-900/60 text-[11px] font-bold cursor-pointer transition-colors"
+              >✕</button>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 text-[11px] text-stone-500 dark:text-brand-stone/70">
+            <span class="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold ${extColor} shrink-0">${escapeHtml(ext)}</span>
+            <span class="truncate">${uiMsg('目前檔案：', 'File: ')}${escapeHtml(boundSource)}</span>
+          </div>
         </div>
       `;
+    }
+
+    function buildTextFileChipHTML(cardId, fileObj, idx) {
+      return buildTextFileFooterButtonHTML(cardId, fileObj, idx);
     }
 
     function renderCardsGrid() {
@@ -5140,44 +5315,27 @@
       if (!grid) return;
       updateCardCounts();
 
-      const canEditText = isAdminMode && inlineEditMode !== 'off';
-      const editAttr = canEditText ? 'contenteditable="true" spellcheck="false"' : '';
-      const editCls = canEditText ? 'admin-editable-active' : '';
-
       const cardsHTML = CHARACTER_CARDS.map(item => {
         const title = getCardLocalizedField(item.id, 'title');
         const subtitle = getCardLocalizedField(item.id, 'subtitle');
-        const intro = getCardLocalizedField(item.id, 'authorIntro');
         const effectiveCat = getEffectiveCardCategory(item);
         const effectiveDate = getEffectiveCardDate(item);
         const effectiveTags = getEffectiveCardTags(item);
         const catLabel = getCategoryDisplayLabel(effectiveCat);
-        const allFiles = getItemTextFiles(item);
 
         const cardIsR18 = isEffectiveCardR18(item);
         const tagBadges = effectiveTags.map(tag =>
-          renderTagBadgeHTML(tag, { adminEditClick: isAdminMode ? `openTagEditorModal('card', '${item.id}')` : '' })
+          renderTagBadgeHTML(tag)
         ).join('');
 
+        // 站長模式：角卡頁面只保留「編輯角卡」入口按鈕（點進詳情彈窗編輯，不在頁面上直接改字）
         const adminControlsHTML = isAdminMode
           ? `
-            <div class="mt-2.5 pt-2 border-t border-rose-100/80 dark:border-[#2E1F22] space-y-1.5 text-[10px]">
-              <div class="flex items-center gap-1">
-                <select onchange="handleCardCategoryChange('${item.id}', this.value)" onclick="event.stopPropagation()" class="flex-1 min-w-0 px-2 py-1 rounded-lg bg-rose-50/60 dark:bg-brand-night border border-rose-200 dark:border-[#3A282C] text-[10px] text-brand-ink dark:text-white">
-                  ${CARD_CATEGORIES.map(c => `<option value="${escapeHtml(c.id)}" ${c.id === effectiveCat ? 'selected' : ''}>${escapeHtml(getCategoryDisplayLabel(c.id))}</option>`).join('')}
-                </select>
-                <button type="button" onclick="event.stopPropagation(); toggleCardR18('${item.id}')" class="px-2 py-1 rounded-lg font-bold shrink-0 cursor-pointer transition-all ${cardIsR18 ? 'r18-glow-badge' : 'bg-rose-50 dark:bg-brand-night text-stone-500 dark:text-brand-stone border border-rose-200 dark:border-[#3A282C] hover:border-brand-crimson'}">
-                  ${cardIsR18 ? 'R18 ✓' : '+ R18'}
-                </button>
-              </div>
-              <div class="flex items-center gap-1">
-                <button type="button" onclick="event.stopPropagation(); openTagEditorModal('card', '${item.id}')" class="flex-1 px-2 py-1 rounded-lg bg-brand-blush/80 hover:bg-brand-crimson hover:text-white dark:bg-brand-crimson/20 text-brand-crimson dark:text-brand-crimsonSoft border border-brand-crimson/30 font-bold cursor-pointer truncate">
-                  🏷 ${uiMsg('改標籤／顏色／表情', 'Edit Tags / Colors')}
-                </button>
-                <button type="button" onclick="event.stopPropagation(); openCardModal('${item.id}')" class="px-2 py-1 rounded-lg bg-white dark:bg-brand-night border border-rose-200 dark:border-[#3A282C] text-stone-600 dark:text-brand-stone hover:border-brand-crimson font-bold cursor-pointer shrink-0">
-                  ${uiMsg('開詳情', 'Details')}
-                </button>
-              </div>
+            <div class="mt-2.5 pt-2 border-t border-rose-100/80 dark:border-[#2E1F22]">
+              <button type="button" onclick="event.stopPropagation(); openCardModal('${item.id}')" class="w-full px-3 py-1.5 rounded-xl bg-brand-crimson hover:bg-brand-crimsonDark text-white text-xs font-bold shadow-xs cursor-pointer transition-colors flex items-center justify-center gap-1.5">
+                <span>✏️</span>
+                <span>${uiMsg('編輯角卡', 'Edit Card')}</span>
+              </button>
             </div>
           `
           : '';
@@ -5201,8 +5359,8 @@
         const cardLiked = isKeyLikedByMe(cardSocialKey);
         const cardCommentCount = getCommentsForKey(cardSocialKey).length;
         const cardReorderBar = isAdminMode ? `
-          <div class="px-2.5 py-1.5 bg-brand-blush/85 dark:bg-brand-elevated/90 border-b border-rose-200/70 dark:border-[#3A282C] flex items-center justify-between gap-1 text-[10px] font-bold text-brand-crimson dark:text-brand-crimsonSoft cursor-grab active:cursor-grabbing select-none">
-            <span class="truncate">⋮⋮ ${uiMsg('拖曳挪動', 'Drag')}</span>
+          <div onmousedown="armArticleDrag(this, event)" onclick="event.stopPropagation()" class="reorder-drag-handle px-2.5 py-1.5 bg-brand-blush/85 dark:bg-brand-elevated/90 border-b border-rose-200/70 dark:border-[#3A282C] flex items-center justify-between gap-1 text-[10px] font-bold text-brand-crimson dark:text-brand-crimsonSoft cursor-grab active:cursor-grabbing select-none">
+            <span class="truncate pointer-events-none">⋮⋮ ${uiMsg('拖曳挪動', 'Drag')}</span>
             <div class="flex items-center gap-1 shrink-0">
               <button type="button" onclick="event.stopPropagation(); moveCardOrder('${item.id}', -1)" title="${uiMsg('往前挪動', 'Move Left')}" class="px-1.5 py-0.5 rounded bg-white/90 dark:bg-brand-surface hover:bg-brand-crimson hover:text-white border border-rose-200/70 dark:border-[#3A282C] cursor-pointer">◀</button>
               <button type="button" onclick="event.stopPropagation(); moveCardOrder('${item.id}', 1)" title="${uiMsg('往後挪動', 'Move Right')}" class="px-1.5 py-0.5 rounded bg-white/90 dark:bg-brand-surface hover:bg-brand-crimson hover:text-white border border-rose-200/70 dark:border-[#3A282C] cursor-pointer">▶</button>
@@ -5214,9 +5372,10 @@
           <article
             data-card-item-id="${item.id}"
             data-category="${escapeHtml(effectiveCat)}"
-            ${!isAdminMode ? `onclick="openCardModal('${item.id}')"` : ''}
-            ${isAdminMode ? `draggable="true" ondragstart="onCardDragStart(event, '${item.id}')" ondragover="onCardDragOver(event, '${item.id}')" ondragleave="onReorderDragLeave(event)" ondrop="onCardReorderDrop(event, '${item.id}')" ondragend="onReorderDragEnd(event)"` : ''}
-            class="card-grid-item bg-white dark:bg-brand-surface rounded-2xl border border-rose-100 dark:border-[#322226] hover:border-brand-crimson/60 shadow-xs hover:shadow-soft-light dark:hover:shadow-crimson-glow overflow-hidden flex flex-col justify-between hover:-translate-y-1 transition-all duration-300 group ${!isAdminMode ? 'cursor-pointer' : ''}"
+            data-no-inline-edit="true"
+            onclick="openCardModal('${item.id}')"
+            ${isAdminMode ? `draggable="false" ondragstart="onCardDragStart(event, '${item.id}')" ondragover="onCardDragOver(event, '${item.id}')" ondragleave="onReorderDragLeave(event)" ondrop="onCardReorderDrop(event, '${item.id}')" ondragend="onReorderDragEnd(event)"` : ''}
+            class="card-grid-item bg-white dark:bg-brand-surface rounded-2xl border border-rose-100 dark:border-[#322226] hover:border-brand-crimson/60 shadow-xs hover:shadow-soft-light dark:hover:shadow-crimson-glow overflow-hidden flex flex-col justify-between hover:-translate-y-1 transition-all duration-300 group cursor-pointer"
           >
             <div>
               ${cardReorderBar}
@@ -5225,43 +5384,33 @@
                   id="card-img-${item.id}"
                   src=""
                   alt="${escapeHtml(title)}"
+                  draggable="false"
                   onclick="event.stopPropagation(); openCardModal('${item.id}')"
                   class="w-full h-full object-cover object-top block cursor-pointer group-hover:scale-105 transition-transform duration-500"
                 />
                 <div
                   id="card-fallback-${item.id}"
-                  onclick="event.stopPropagation(); ${isAdminMode ? `triggerImagePicker('${item.id}')` : `openCardModal('${item.id}')`}"
+                  onclick="event.stopPropagation(); openCardModal('${item.id}')"
                   class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center cursor-pointer bg-gradient-to-b from-brand-blush/90 to-rose-50 dark:from-[#201316] dark:to-brand-night"
                 >
                   <div class="w-11 h-11 rounded-2xl bg-white dark:bg-brand-elevated border border-brand-crimson/25 flex items-center justify-center text-brand-crimson dark:text-brand-crimsonSoft mb-2.5 shadow-xs">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
                   </div>
                   <p class="text-xs font-bold text-brand-ink dark:text-white line-clamp-1">${escapeHtml(title)}</p>
-                  <p class="text-[10px] text-brand-crimson dark:text-brand-crimsonSoft mt-1">${isAdminMode ? uiMsg('點擊或拖曳上傳立繪圖', 'Click or drop image') : uiMsg('點擊開啟完整介紹', 'Click to view profile')}</p>
+                  <p class="text-[10px] text-brand-crimson dark:text-brand-crimsonSoft mt-1">${isAdminMode ? uiMsg('點進編輯視窗上傳立繪與設定', 'Click to edit card & upload image') : uiMsg('點擊開啟完整介紹', 'Click to view profile')}</p>
                 </div>
 
-                <div class="pointer-events-none absolute top-2.5 left-2.5 flex flex-wrap items-center gap-1 max-w-[65%]">
+                <div class="pointer-events-none absolute top-2.5 left-2.5 flex flex-wrap items-center gap-1 max-w-[85%]">
                   <span class="px-2 py-0.5 rounded-full bg-[#160D0E]/75 backdrop-blur-md border border-white/15 text-[10px] font-bold text-white truncate">${escapeHtml(catLabel)}</span>
                   <span class="px-2 py-0.5 rounded-full bg-brand-crimson text-white text-[10px] font-mono font-bold shadow">ST V2</span>
                 </div>
-
-                ${isAdminMode ? `
-                  <div class="absolute top-2.5 right-2.5 flex items-center gap-1">
-                    <button type="button" onclick="event.stopPropagation(); triggerImagePicker('${item.id}')" title="${uiMsg('替換卡面圖', 'Replace cover image')}" class="px-2 py-1 rounded-full bg-[#160D0E]/75 hover:bg-brand-crimson text-white text-[10px] font-bold cursor-pointer">
-                      ↻
-                    </button>
-                    <button type="button" onclick="event.stopPropagation(); deleteCardImageSlot('${item.id}', getActiveImageInfo(CHARACTER_CARDS.find(x => x.id === '${item.id}')).slot)" title="${uiMsg('刪除目前卡面圖', 'Delete cover image')}" class="px-2 py-1 rounded-full bg-rose-700/85 hover:bg-rose-600 text-white text-[10px] font-bold cursor-pointer">
-                      ✕
-                    </button>
-                  </div>
-                ` : ''}
               </div>
 
               <div id="card-switcher-wrap-${item.id}" class="hidden px-3 pt-2 pb-0.5 bg-rose-50/45 dark:bg-[#130C0E] border-b border-rose-100/80 dark:border-[#291C1F]">
                 <div id="card-switcher-${item.id}" class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-1.5"></div>
               </div>
 
-              <!-- 圖區下面的小地方：日期 + 亮亮 R18 標誌 + 標題 + 副標 + 自訂標籤 -->
+              <!-- 圖區下面的小地方：日期 + 亮亮 R18 標誌 + 標題 + 副標 + 自訂標籤（頁面狀態不直接編輯，點進視窗編輯） -->
               <div class="p-3">
                 <div class="flex items-center justify-between gap-1.5 text-[10px] font-mono text-stone-400 dark:text-brand-stone/60 mb-1">
                   <div class="flex items-center gap-1.5 min-w-0">
@@ -5270,20 +5419,8 @@
                   </div>
                   <span data-t="card_label_type" class="hidden sm:inline shrink-0">${escapeHtml(t('card_label_type'))}</span>
                 </div>
-                <h3
-                  data-card-id="${item.id}"
-                  data-card-field="title"
-                  ${editAttr}
-                  onclick="${canEditText ? 'event.stopPropagation()' : `event.stopPropagation(); openCardModal('${item.id}')`}"
-                  class="text-sm font-bold text-brand-ink dark:text-white group-hover:text-brand-crimson dark:group-hover:text-brand-crimsonSoft transition-colors cursor-pointer line-clamp-1 ${editCls}"
-                >${escapeHtml(title)}</h3>
-                <p
-                  data-card-id="${item.id}"
-                  data-card-field="subtitle"
-                  ${editAttr}
-                  onclick="${canEditText ? 'event.stopPropagation()' : ''}"
-                  class="text-[11px] text-stone-500 dark:text-brand-stone/75 mt-0.5 line-clamp-1 ${editCls}"
-                >${escapeHtml(subtitle)}</p>
+                <h3 class="text-sm font-bold text-brand-ink dark:text-white group-hover:text-brand-crimson dark:group-hover:text-brand-crimsonSoft transition-colors line-clamp-1">${escapeHtml(title)}</h3>
+                <p class="text-[11px] text-stone-500 dark:text-brand-stone/75 mt-0.5 line-clamp-1">${escapeHtml(subtitle)}</p>
                 ${tagBadges ? `<div class="flex flex-wrap gap-1 mt-2">${tagBadges}</div>` : ''}
                 ${adminControlsHTML}
               </div>
@@ -5493,7 +5630,7 @@
       if (Array.isArray(customArtworkGallery[art.id]) && customArtworkGallery[art.id].length > 0) {
         return customArtworkGallery[art.id].map(g => ({
           url: g.url,
-          fallbackPath: '',
+          fallbackPath: g.fallbackPath || '',
           mime: g.mime || '',
           embedUrl: '',
           id: g.id,
@@ -5510,13 +5647,16 @@
           name: ''
         }];
       }
-      if (Array.isArray(art.mediaItems) && art.mediaItems.length > 0) {
-        return art.mediaItems.map((m, idx) => ({
+      const effectiveMediaItems = Array.isArray(artworkTextOverrides[art.id]?.meta?.mediaItems)
+        ? artworkTextOverrides[art.id].meta.mediaItems
+        : art.mediaItems;
+      if (Array.isArray(effectiveMediaItems) && effectiveMediaItems.length > 0) {
+        return effectiveMediaItems.map((m, idx) => ({
           url: safeUrl(m.path || ''),
           fallbackPath: m.fallbackPath || '',
           mime: m.mime || '',
           embedUrl: '',
-          id: `${art.id}__${idx}`,
+          id: m.id || `${art.id}__${idx}`,
           name: m.label || ''
         }));
       }
@@ -5536,6 +5676,85 @@
       const idx = idxOverride !== null ? idxOverride : (selectedArtworkSlide[art.id] || 0);
       const safeIdx = ((idx % items.length) + items.length) % items.length;
       return { ...items[safeIdx], total: items.length, index: safeIdx };
+    }
+
+    function moveArtworkSlideOrder(artId, fromIdx, toIdx) {
+      if (!isAdminMode) return;
+      const art = ARTWORKS.find(a => a.id === artId);
+      if (!art) return;
+      const items = getArtworkGalleryItems(art);
+      if (items.length <= 1) return;
+      if (fromIdx < 0 || fromIdx >= items.length || toIdx < 0 || toIdx >= items.length || fromIdx === toIdx) return;
+
+      if (Array.isArray(customArtworkGallery[artId]) && customArtworkGallery[artId].length > 1) {
+        const [movedG] = customArtworkGallery[artId].splice(fromIdx, 1);
+        customArtworkGallery[artId].splice(toIdx, 0, movedG);
+        if (Array.isArray(art.mediaItems) && art.mediaItems.length === customArtworkGallery[artId].length) {
+          const [movedM] = art.mediaItems.splice(fromIdx, 1);
+          art.mediaItems.splice(toIdx, 0, movedM);
+          art.mediaPath = art.mediaItems[0]?.path || art.mediaPath;
+        }
+        setArtworkMetaField(artId, 'galleryOrder', customArtworkGallery[artId].map(g => g.id));
+        if (Array.isArray(art.mediaItems)) {
+          setArtworkMetaField(artId, 'mediaItems', cloneDeep(art.mediaItems));
+        }
+      } else {
+        const baseItems = Array.isArray(artworkTextOverrides[artId]?.meta?.mediaItems)
+          ? cloneDeep(artworkTextOverrides[artId].meta.mediaItems)
+          : (Array.isArray(art.mediaItems) ? cloneDeep(art.mediaItems) : []);
+        if (baseItems.length <= 1) return;
+        const [movedM] = baseItems.splice(fromIdx, 1);
+        baseItems.splice(toIdx, 0, movedM);
+        art.mediaItems = baseItems;
+        art.mediaPath = baseItems[0]?.path || '';
+        setArtworkMetaField(artId, 'mediaItems', cloneDeep(baseItems));
+      }
+
+      selectedArtworkSlide[artId] = toIdx;
+      if (art.isCustomCreated) saveCustomArtworksMeta();
+      renderHomeLatestWorks();
+      renderArtworksPage();
+      applyArtworkFilters();
+      if (currentModalArtworkId === artId) openArtworkModal(artId, { keepLockedHeight: true });
+      showToast(uiMsg(`已將圖片挪動至第 ${toIdx + 1} 張！`, `Moved image to position #${toIdx + 1}!`), 'info');
+    }
+
+    function onArtSlideDragStart(e, idx) {
+      if (!isAdminMode) { e.preventDefault(); return; }
+      draggingArtSlideIdx = idx;
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', 'art-slide:' + idx);
+      e.currentTarget?.classList.add('opacity-50');
+    }
+
+    function onArtSlideDragOver(e, idx) {
+      if (!isAdminMode || draggingArtSlideIdx === null || draggingArtSlideIdx === idx) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      e.currentTarget?.classList.add('ring-2', 'ring-brand-crimson');
+    }
+
+    function onArtSlideDragLeave(e) {
+      e.currentTarget?.classList.remove('ring-2', 'ring-brand-crimson');
+    }
+
+    function onArtSlideDrop(e, artId, targetIdx) {
+      if (!isAdminMode || draggingArtSlideIdx === null) return;
+      e.preventDefault();
+      e.currentTarget?.classList.remove('ring-2', 'ring-brand-crimson');
+      const fromIdx = draggingArtSlideIdx;
+      draggingArtSlideIdx = null;
+      if (fromIdx !== targetIdx) {
+        moveArtworkSlideOrder(artId, fromIdx, targetIdx);
+      }
+    }
+
+    function onArtSlideDragEnd(e) {
+      draggingArtSlideIdx = null;
+      e.currentTarget?.classList.remove('opacity-50');
+      document.querySelectorAll('#art-modal-gallery-strip .ring-brand-crimson').forEach(el => {
+        el.classList.remove('ring-2', 'ring-brand-crimson');
+      });
     }
 
     function stepArtworkCardSlide(artId, delta) {
@@ -5583,25 +5802,39 @@
         customArtworkGallery[artId] = existing.map((i, idx) => ({
           id: i.id || `${artId}__init_${idx}`,
           url: i.url,
+          fallbackPath: i.fallbackPath || '',
           mime: i.mime || '',
           name: i.name || ''
         }));
       }
 
-      if (!Array.isArray(art.mediaItems)) {
-        art.mediaItems = art.mediaPath ? [{ path: art.mediaPath, fallbackPath: art.fallbackPath || '' }] : [];
+      if (!Array.isArray(art.mediaItems) || art.mediaItems.length === 0) {
+        art.mediaItems = customArtworkGallery[artId].map((g, idx) => ({
+          id: g.id,
+          path: (idx === 0 && art.mediaPath) ? art.mediaPath : g.url,
+          fallbackPath: g.fallbackPath || (idx === 0 ? (art.fallbackPath || '') : ''),
+          label: g.name || '',
+          mime: g.mime || ''
+        }));
+      } else {
+        art.mediaItems = art.mediaItems.map((m, idx) => ({
+          ...m,
+          id: m.id || customArtworkGallery[artId][idx]?.id || `${artId}__${idx}`
+        }));
       }
 
       const files = Array.from(fileList).filter(f => f && (f.type.startsWith('image/') || f.type.startsWith('video/')));
       for (const f of files) {
         const recId = `${artId}__${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
         const url = URL.createObjectURL(f);
-        customArtworkGallery[artId].push({ id: recId, url, mime: f.type || '', name: f.name });
-        art.mediaItems.push({ path: `./artworks/${f.name}`, label: f.name });
+        customArtworkGallery[artId].push({ id: recId, url, fallbackPath: '', mime: f.type || '', name: f.name });
+        art.mediaItems.push({ id: recId, path: `./artworks/${f.name}`, label: f.name, mime: f.type || '' });
         await idbPut(STORES.ARTWORK_MEDIA, { id: recId, artId, blob: f, fileName: f.name, mimeType: f.type || '' });
       }
       if (!art.mediaPath && art.mediaItems[0]) art.mediaPath = art.mediaItems[0].path;
       selectedArtworkSlide[artId] = Math.max(0, customArtworkGallery[artId].length - 1);
+      setArtworkMetaField(artId, 'galleryOrder', customArtworkGallery[artId].map(g => g.id));
+      setArtworkMetaField(artId, 'mediaItems', cloneDeep(art.mediaItems));
       if (art.isCustomCreated) saveCustomArtworksMeta();
       renderHomeLatestWorks();
       renderArtworksPage();
@@ -5734,6 +5967,8 @@
         art.fallbackPath = '';
         art.mediaItems = [];
         art.embedUrl = '';
+        setArtworkMetaField(artId, 'galleryOrder', []);
+        setArtworkMetaField(artId, 'mediaItems', []);
         await idbDelete(STORES.ARTWORK_MEDIA, artId);
       } else {
         if (Array.isArray(customArtworkGallery[artId]) && customArtworkGallery[artId][targetIdx]) {
@@ -5745,6 +5980,8 @@
           art.mediaItems.splice(targetIdx, 1);
           art.mediaPath = art.mediaItems[0]?.path || '';
         }
+        setArtworkMetaField(artId, 'galleryOrder', (customArtworkGallery[artId] || []).map(g => g.id));
+        setArtworkMetaField(artId, 'mediaItems', cloneDeep(art.mediaItems || []));
         selectedArtworkSlide[artId] = Math.max(0, targetIdx - 1);
       }
       if (art.isCustomCreated) saveCustomArtworksMeta();
@@ -5897,8 +6134,8 @@
         : '';
 
       const artReorderBar = isAdminMode ? `
-        <div class="px-2 py-1 bg-brand-blush/85 dark:bg-brand-elevated/90 border-b border-rose-200/70 dark:border-[#3A282C] flex items-center justify-between gap-1 text-[10px] font-bold text-brand-crimson dark:text-brand-crimsonSoft cursor-grab active:cursor-grabbing select-none">
-          <span class="truncate">⋮⋮ ${uiMsg('拖曳', 'Drag')}</span>
+        <div onmousedown="armArticleDrag(this, event)" onclick="event.stopPropagation()" class="reorder-drag-handle px-2 py-1 bg-brand-blush/85 dark:bg-brand-elevated/90 border-b border-rose-200/70 dark:border-[#3A282C] flex items-center justify-between gap-1 text-[10px] font-bold text-brand-crimson dark:text-brand-crimsonSoft cursor-grab active:cursor-grabbing select-none">
+          <span class="truncate pointer-events-none">⋮⋮ ${uiMsg('拖曳', 'Drag')}</span>
           <div class="flex items-center gap-0.5 shrink-0">
             <button type="button" onclick="event.stopPropagation(); moveArtworkOrder('${art.id}', -1)" title="${uiMsg('往前挪動', 'Move Left')}" class="px-1 py-0.5 rounded bg-white/90 dark:bg-brand-surface hover:bg-brand-crimson hover:text-white border border-rose-200/70 dark:border-[#3A282C] cursor-pointer">◀</button>
             <button type="button" onclick="event.stopPropagation(); moveArtworkOrder('${art.id}', 1)" title="${uiMsg('往後挪動', 'Move Right')}" class="px-1 py-0.5 rounded bg-white/90 dark:bg-brand-surface hover:bg-brand-crimson hover:text-white border border-rose-200/70 dark:border-[#3A282C] cursor-pointer">▶</button>
@@ -5911,7 +6148,7 @@
           data-art-item-id="${art.id}"
           data-art-type="${effectiveType}"
           ${!isAdminMode ? `onclick="${media.embedUrl && !shouldBlur ? '' : `openArtworkModal('${art.id}')`}"` : ''}
-          ${isAdminMode ? `draggable="true" ondragstart="onArtworkDragStart(event, '${art.id}')" ondragover="onArtworkDragOver(event, '${art.id}')" ondragleave="onReorderDragLeave(event)" ondrop="onArtworkReorderDrop(event, '${art.id}')" ondragend="onReorderDragEnd(event)"` : ''}
+          ${isAdminMode ? `draggable="false" ondragstart="onArtworkDragStart(event, '${art.id}')" ondragover="onArtworkDragOver(event, '${art.id}')" ondragleave="onReorderDragLeave(event)" ondrop="onArtworkReorderDrop(event, '${art.id}')" ondragend="onReorderDragEnd(event)"` : ''}
           class="artwork-grid-item bg-white dark:bg-brand-surface rounded-2xl border border-rose-100 dark:border-[#322226] hover:border-brand-crimson/60 shadow-xs hover:shadow-soft-light dark:hover:shadow-crimson-glow overflow-hidden flex flex-col justify-between hover:-translate-y-1 transition-all duration-300 group ${!isAdminMode ? 'cursor-pointer' : ''}"
         >
           <div>
@@ -5923,7 +6160,7 @@
             >
               ${mediaPreviewHTML}
               ${r18FrostedOverlay}
-              <div class="pointer-events-none absolute top-2 left-2 z-10">
+              <div data-no-inline-edit="true" class="pointer-events-none absolute top-2 left-2 z-10">
                 ${isAdult
                   ? `<span class="r18-glow-badge px-2 py-0.5 rounded-full text-[10px] font-mono font-black tracking-wider">R18</span>`
                   : `<span data-t="${badgeKey}" class="px-2 py-0.5 rounded-full bg-[#160D0E]/75 backdrop-blur-md border border-white/15 text-[10px] font-bold text-white">${escapeHtml(t(badgeKey))}</span>`}
@@ -5931,6 +6168,7 @@
               ${media.total > 1 ? `
                 <button type="button" onclick="event.stopPropagation(); stepArtworkCardSlide('${art.id}', -1)" class="absolute left-1.5 top-1/2 -translate-y-1/2 z-10 w-6 h-8 rounded-lg bg-black/50 hover:bg-black/75 text-white flex items-center justify-center border border-white/15 cursor-pointer text-sm">‹</button>
                 <button type="button" onclick="event.stopPropagation(); stepArtworkCardSlide('${art.id}', 1)" class="absolute right-1.5 top-1/2 -translate-y-1/2 z-10 w-6 h-8 rounded-lg bg-black/50 hover:bg-black/75 text-white flex items-center justify-center border border-white/15 cursor-pointer text-sm">›</button>
+                ${isAdminMode ? `<button type="button" onclick="event.stopPropagation(); openArtworkModal('${art.id}')" title="${uiMsg('點進詳情可拖曳或按箭頭挪動多圖順序', 'Open lightbox to reorder images')}" class="absolute bottom-1.5 left-1.5 z-10 px-1.5 py-0.5 rounded-full bg-brand-crimson/90 hover:bg-brand-crimson text-white text-[9px] font-bold border border-white/20 cursor-pointer">⇄ ${uiMsg('多圖排序', 'Order')}</button>` : ''}
                 <span class="pointer-events-none absolute bottom-1.5 right-1.5 z-10 px-1.5 py-0.5 rounded-full bg-black/65 text-white text-[9px] font-mono font-bold border border-white/15">${media.index + 1} / ${media.total}</span>
               ` : ''}
               ${isAdminMode ? `
@@ -5947,13 +6185,15 @@
               ` : ''}
             </div>
 
-            <div class="p-2.5">
+            <div class="p-2.5 select-text" draggable="false" onmousedown="disarmArticleDrag(this)">
               <h3
                 data-art-id="${art.id}"
                 data-art-field="title"
                 ${editAttr}
+                draggable="false"
+                onmousedown="disarmArticleDrag(this)"
                 onclick="${canEditText ? 'event.stopPropagation()' : `event.stopPropagation(); openArtworkModal('${art.id}')`}"
-                class="text-xs sm:text-[13px] font-bold text-brand-ink dark:text-white group-hover:text-brand-crimson transition-colors cursor-pointer line-clamp-1 ${editCls}"
+                class="text-xs sm:text-[13px] font-bold text-brand-ink dark:text-white group-hover:text-brand-crimson transition-colors ${canEditText ? 'cursor-text' : 'cursor-pointer'} line-clamp-1 ${editCls}"
               >${escapeHtml(title)}</h3>
               ${adminControls}
             </div>
@@ -6365,22 +6605,32 @@
         const showStrip = galleryItems.length > 1 || (isAdminMode && !isAnim);
         stripEl.classList.toggle('hidden', !showStrip);
         if (showStrip) {
+          const canReorderSlides = isAdminMode && galleryItems.length > 1;
           stripEl.innerHTML = galleryItems.map((g, idx) => `
-            <div class="relative group/thumb">
-              <button type="button" onclick="selectArtworkModalSlide(${idx})" class="relative w-14 h-14 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${idx === media.index ? 'border-brand-crimson scale-105' : 'border-transparent opacity-70 hover:opacity-100'}">
+            <div
+              data-slide-idx="${idx}"
+              ${canReorderSlides ? `draggable="true" ondragstart="onArtSlideDragStart(event, ${idx})" ondragover="onArtSlideDragOver(event, ${idx})" ondragleave="onArtSlideDragLeave(event)" ondrop="onArtSlideDrop(event, '${art.id}', ${idx})" ondragend="onArtSlideDragEnd(event)" title="${uiMsg('可拖曳縮圖或點 ◀ ▶ 調整順序', 'Drag thumbnail or click ◀ ▶ to reorder')}"` : ''}
+              class="relative group/thumb shrink-0 rounded-xl p-1 ${canReorderSlides ? 'bg-white/5 border border-white/10 cursor-grab active:cursor-grabbing' : ''}"
+            >
+              <button type="button" onclick="selectArtworkModalSlide(${idx})" class="relative w-14 h-14 rounded-lg overflow-hidden border-2 transition-all cursor-pointer block ${idx === media.index ? 'border-brand-crimson scale-105' : 'border-transparent opacity-75 hover:opacity-100'}">
                 ${isVideoMedia(g.url, g.mime)
                   ? `<div class="w-full h-full bg-stone-900 flex items-center justify-center text-[10px] font-mono text-white">VID</div>`
-                  : `<img src="${g.url}" alt="Slide ${idx + 1}" class="w-full h-full object-cover" />`}
+                  : `<img src="${g.url}" alt="Slide ${idx + 1}" draggable="false" class="w-full h-full object-cover" />`}
+                ${galleryItems.length > 1 ? `<span class="pointer-events-none absolute top-0.5 left-0.5 px-1 rounded bg-black/75 text-white text-[9px] font-mono font-bold">#${idx + 1}</span>` : ''}
               </button>
               ${isAdminMode ? `
-                <div class="flex items-center justify-center gap-1 mt-1">
-                  <button type="button" onclick="triggerArtworkMediaPicker('${art.id}', ${idx})" title="${uiMsg('替換這張', 'Replace')}" class="px-1.5 py-0.5 rounded bg-brand-blush dark:bg-brand-elevated text-brand-crimson dark:text-brand-crimsonSoft text-[10px] font-bold cursor-pointer">↻</button>
-                  <button type="button" onclick="deleteArtworkSlideAt('${art.id}', ${idx})" title="${uiMsg('刪除這張', 'Delete')}" class="px-1.5 py-0.5 rounded bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 text-[10px] font-bold cursor-pointer">✕</button>
+                <div class="flex items-center justify-center gap-0.5 mt-1">
+                  ${canReorderSlides ? `
+                    <button type="button" onclick="event.stopPropagation(); moveArtworkSlideOrder('${art.id}', ${idx}, ${idx - 1})" ${idx === 0 ? 'disabled' : ''} title="${uiMsg('往前移一張', 'Move Left')}" class="px-1 py-0.5 rounded bg-white/15 hover:bg-brand-crimson text-white text-[9px] font-bold cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed">◀</button>
+                    <button type="button" onclick="event.stopPropagation(); moveArtworkSlideOrder('${art.id}', ${idx}, ${idx + 1})" ${idx === galleryItems.length - 1 ? 'disabled' : ''} title="${uiMsg('往後移一張', 'Move Right')}" class="px-1 py-0.5 rounded bg-white/15 hover:bg-brand-crimson text-white text-[9px] font-bold cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed">▶</button>
+                  ` : ''}
+                  <button type="button" onclick="event.stopPropagation(); triggerArtworkMediaPicker('${art.id}', ${idx})" title="${uiMsg('替換這張', 'Replace')}" class="px-1 py-0.5 rounded bg-brand-blush dark:bg-brand-elevated text-brand-crimson dark:text-brand-crimsonSoft text-[9px] font-bold cursor-pointer">↻</button>
+                  <button type="button" onclick="event.stopPropagation(); deleteArtworkSlideAt('${art.id}', ${idx})" title="${uiMsg('刪除這張', 'Delete')}" class="px-1 py-0.5 rounded bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-300 text-[9px] font-bold cursor-pointer">✕</button>
                 </div>
               ` : ''}
             </div>
           `).join('') + (isAdminMode && !isAnim
-            ? `<button type="button" onclick="triggerArtworkAddImagesPicker('${art.id}')" class="h-14 px-3 rounded-xl border border-dashed border-brand-crimson/55 text-brand-crimson dark:text-brand-crimsonSoft text-xs font-bold hover:bg-brand-blush cursor-pointer">+ ${uiMsg('加傳多圖', 'Add Images')}</button>`
+            ? `<button type="button" onclick="triggerArtworkAddImagesPicker('${art.id}')" class="h-14 px-3 rounded-xl border border-dashed border-brand-crimson/55 text-brand-crimson dark:text-brand-crimsonSoft text-xs font-bold hover:bg-brand-blush shrink-0 cursor-pointer">+ ${uiMsg('加傳多圖', 'Add Images')}</button>`
             : '');
         }
       }
@@ -6773,31 +7023,82 @@
         }
       };
 
+      const subtitleText = getCardLocalizedField(item.id, 'subtitle');
       setEditableEl('modal-title', getCardLocalizedField(item.id, 'title'), { 'data-card-id': item.id, 'data-card-field': 'title' });
+      setEditableEl('modal-subtitle', subtitleText || (canEditText ? uiMsg('點擊輸入副標題...', 'Click to add subtitle...') : ''), { 'data-card-id': item.id, 'data-card-field': 'subtitle' });
+      const modalSubEl = document.getElementById('modal-subtitle');
+      if (modalSubEl) modalSubEl.classList.toggle('hidden', !canEditText && !subtitleText);
       setEditableEl('modal-author-intro', getCardLocalizedField(item.id, 'authorIntro'), { 'data-card-id': item.id, 'data-card-field': 'authorIntro', 'data-multiline': 'true' });
       setEditableEl('modal-desc', d.description || '—', { 'data-card-id': item.id, 'data-card-profile-field': 'description', 'data-multiline': 'true' });
       setEditableEl('modal-personality', d.personality || '—', { 'data-card-id': item.id, 'data-card-profile-field': 'personality', 'data-multiline': 'true' });
       setEditableEl('modal-scenario', d.scenario || '—', { 'data-card-id': item.id, 'data-card-profile-field': 'scenario', 'data-multiline': 'true' });
       setEditableEl('modal-first-mes', d.first_mes || '—', { 'data-card-id': item.id, 'data-card-profile-field': 'first_mes', 'data-multiline': 'true' });
 
+      const effectiveCat = getEffectiveCardCategory(item);
+      const cardIsR18 = isEffectiveCardR18(item);
       const modalR18 = document.getElementById('modal-r18-badge');
-      if (modalR18) modalR18.classList.toggle('hidden', !isEffectiveCardR18(item));
+      if (modalR18) modalR18.classList.toggle('hidden', !cardIsR18);
       document.getElementById('modal-tags').innerHTML = getEffectiveCardTags(item).map(tag =>
         renderTagBadgeHTML(tag, { adminEditClick: isAdminMode ? `openTagEditorModal('card', '${item.id}')` : '' })
       ).join('');
 
+      const adminMetaBar = document.getElementById('modal-admin-meta-bar');
+      if (adminMetaBar) {
+        adminMetaBar.classList.toggle('hidden', !isAdminMode);
+        if (isAdminMode) {
+          const catSel = document.getElementById('modal-category-select');
+          if (catSel) {
+            catSel.innerHTML = CARD_CATEGORIES.map(c => `<option value="${escapeHtml(c.id)}" ${c.id === effectiveCat ? 'selected' : ''}>${escapeHtml(getCategoryDisplayLabel(c.id))}</option>`).join('');
+            catSel.onchange = () => handleCardCategoryChange(item.id, catSel.value);
+          }
+          const r18Btn = document.getElementById('modal-r18-toggle-btn');
+          if (r18Btn) {
+            r18Btn.textContent = cardIsR18 ? 'R18 ✓' : '+ R18';
+            r18Btn.className = `px-2.5 py-1.5 rounded-xl text-xs font-bold shrink-0 cursor-pointer transition-all ${cardIsR18 ? 'r18-glow-badge' : 'bg-white dark:bg-brand-night text-stone-500 dark:text-brand-stone border border-rose-200 dark:border-[#3A282C] hover:border-brand-crimson'}`;
+            r18Btn.onclick = () => toggleCardR18(item.id);
+          }
+          const tagBtn = document.getElementById('modal-tag-editor-btn');
+          if (tagBtn) {
+            tagBtn.textContent = `🏷 ${uiMsg('改標籤／顏色／表情', 'Edit Tags / Colors')}`;
+            tagBtn.onclick = () => openTagEditorModal('card', item.id);
+          }
+        }
+      }
+
       const allFiles = getItemTextFiles(item);
+      const attachSection = document.getElementById('modal-attachments-section');
+      if (attachSection) {
+        attachSection.classList.toggle('hidden', !isAdminMode);
+      }
+      const attachAdminHeading = document.getElementById('modal-attach-admin-heading');
+      if (attachAdminHeading) {
+        attachAdminHeading.textContent = uiMsg('附屬文字檔管理 (TXT / MD / JSON)', 'Text Attachments Manager (TXT / MD / JSON)');
+      }
+      const attachAdminHint = document.getElementById('modal-attach-admin-hint');
+      if (attachAdminHint) {
+        attachAdminHint.textContent = uiMsg(
+          '可分開設定「按鈕顯示檔名（粉色框）」與「上傳／更換實體檔案」，前台下載鈕會顯示在視窗最下方與 PNG 按鈕並列。',
+          'Set the display filename (pink field) and upload/replace the file independently. Download buttons appear in the bottom bar next to the PNG button.'
+        );
+      }
       const attachList = document.getElementById('modal-attachments-list');
       if (attachList) {
         attachList.innerHTML = allFiles.length > 0
-          ? allFiles.map((f, idx) => buildTextFileChipHTML(item.id, f, idx)).join('')
-          : `<span class="text-xs text-stone-400">${uiMsg('尚無附屬文字檔', 'No text attachments')}</span>`;
+          ? allFiles.map((f, idx) => buildTextFileAdminRowHTML(item.id, f, idx)).join('')
+          : `<span class="text-xs text-stone-400">${uiMsg('尚無附屬文字檔，可點右上角「+ 上傳文字檔」新增。', 'No text attachments yet. Click "+ Upload File" above.')}</span>`;
       }
       const addTextBtn = document.getElementById('modal-add-text-btn');
       if (addTextBtn) {
         addTextBtn.classList.toggle('hidden', !isAdminMode);
-        addTextBtn.textContent = uiMsg('+ 掛載文字檔', '+ Attach File');
+        addTextBtn.textContent = uiMsg('+ 上傳文字檔', '+ Upload File');
         addTextBtn.onclick = () => triggerTextFilePicker(item.id);
+      }
+
+      const footerTextDownloads = document.getElementById('modal-footer-text-downloads');
+      if (footerTextDownloads) {
+        footerTextDownloads.innerHTML = allFiles.length > 0
+          ? allFiles.map((f, idx) => buildTextFileFooterButtonHTML(item.id, f, idx)).join('')
+          : '';
       }
 
       currentModalJsonString = JSON.stringify(effectiveData, null, 2);
@@ -6901,9 +7202,11 @@
       const f = files[idx];
       if (!f) return;
 
+      const dlName = getTextFileDownloadName(f, item);
+
       if (f.customBlob) {
-        triggerBlobDownload(f.customBlob, f.fileName || 'attachment.txt');
-        showToast(uiMsg(`開始下載「${f.fileName}」`, `Downloading "${f.fileName}"`), 'success');
+        triggerBlobDownload(f.customBlob, dlName);
+        showToast(uiMsg(`開始下載「${dlName}」`, `Downloading "${dlName}"`), 'success');
         return;
       }
 
@@ -6913,8 +7216,8 @@
           const resp = await fetch(safeUrl(f.filePath));
           if (resp.ok) {
             const blob = await resp.blob();
-            triggerBlobDownload(blob, f.fileName || 'card_file.txt');
-            showToast(uiMsg(`開始下載「${f.fileName}」`, `Downloading "${f.fileName}"`), 'success');
+            triggerBlobDownload(blob, dlName);
+            showToast(uiMsg(`開始下載「${dlName}」`, `Downloading "${dlName}"`), 'success');
             return;
           }
         } catch (e) {}
@@ -6923,17 +7226,17 @@
       if (f.fallbackType === 'AUTO_JSON') {
         const jsonStr = JSON.stringify(getEffectiveCardData(item), null, 2);
         const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
-        triggerBlobDownload(blob, f.fileName || `${item.id}_V2.json`);
+        triggerBlobDownload(blob, dlName);
       } else if (f.fallbackType === 'AUTO_TXT') {
         const txt = buildAutoTxtContent(item);
         const blob = new Blob(['\uFEFF' + txt], { type: 'text/plain;charset=utf-8' });
-        triggerBlobDownload(blob, f.fileName || `${item.id}.txt`);
+        triggerBlobDownload(blob, dlName);
       } else {
         const content = f.fallbackContent || buildAutoTxtContent(item);
         const blob = new Blob(['\uFEFF' + content], { type: 'text/plain;charset=utf-8' });
-        triggerBlobDownload(blob, f.fileName || `${item.id}.md`);
+        triggerBlobDownload(blob, dlName);
       }
-      showToast(uiMsg(`開始下載「${f.fileName}」`, `Downloading "${f.fileName}"`), 'success');
+      showToast(uiMsg(`開始下載「${dlName}」`, `Downloading "${dlName}"`), 'success');
     }
 
     // IEEE 802.3 CRC-32 表（標準 PNG Chunk 檢驗碼）
@@ -7460,7 +7763,7 @@
           authorIntroEn: ov.en?.authorIntro ?? c.authorIntroEn ?? c.authorIntro,
           images: c.images || [],
           variants: (ov.meta?.variants || c.variants || []),
-          textFiles: (c.textFiles || []).map(tf => {
+          textFiles: getItemTextFiles(c).map(tf => {
             const copy = { ...tf };
             delete copy.customBlob;
             return copy;
@@ -7471,6 +7774,7 @@
 
       const exportedArtworks = ARTWORKS.map(a => {
         const ov = artworkTextOverrides[a.id] || {};
+        const effectiveMediaItems = Array.isArray(ov.meta?.mediaItems) ? ov.meta.mediaItems : (a.mediaItems || []);
         return {
           id: a.id,
           type: getEffectiveArtworkType(a),
@@ -7480,8 +7784,8 @@
           descriptionEn: ov.en?.description ?? a.descriptionEn ?? a.description,
           date: getEffectiveArtworkDate(a),
           tags: getEffectiveArtworkTags(a),
-          mediaPath: a.mediaPath || '',
-          mediaItems: a.mediaItems || [],
+          mediaPath: (effectiveMediaItems[0]?.path) || a.mediaPath || '',
+          mediaItems: effectiveMediaItems,
           fallbackPath: a.fallbackPath || '',
           embedUrl: getEffectiveArtworkEmbedUrl(a),
           isCustomCreated: false
@@ -7700,7 +8004,7 @@
         const mergedTextFiles = [];
         const seenFiles = new Set();
         for (const tf of getItemTextFiles(c)) {
-          const keyName = tf.fileName || tf.label || '';
+          const keyName = tf.id || `${tf.fileName || ''}::${tf.label || ''}`;
           if (keyName && seenFiles.has(keyName)) continue;
           if (keyName) seenFiles.add(keyName);
           const copy = { ...tf };
@@ -7739,8 +8043,8 @@
       const exportedArtworks = [];
       for (const a of ARTWORKS) {
         const ov = artworkTextOverrides[a.id] || {};
-        let mediaPath = a.mediaPath || '';
-        let mediaItems = cloneDeep(a.mediaItems || []);
+        let mediaItems = cloneDeep(Array.isArray(ov.meta?.mediaItems) ? ov.meta.mediaItems : (a.mediaItems || []));
+        let mediaPath = (mediaItems[0]?.path) || a.mediaPath || '';
         let fallbackPath = a.fallbackPath || '';
 
         if (embedAssets) {
@@ -8277,11 +8581,42 @@
     function isInteractiveDragTarget(target) {
       if (!target) return false;
       const tag = (target.tagName || '').toLowerCase();
-      return tag === 'input' || tag === 'textarea' || tag === 'select' || target.isContentEditable;
+      return tag === 'input' || tag === 'textarea' || tag === 'select' || tag === 'button' || target.isContentEditable || !!target.closest?.('[contenteditable="true"], input, textarea, select, button');
     }
 
+    function disarmAllArticleDrags() {
+      document.querySelectorAll('.card-grid-item[data-drag-armed="1"], .artwork-grid-item[data-drag-armed="1"]').forEach(el => {
+        el.setAttribute('draggable', 'false');
+        delete el.dataset.dragArmed;
+      });
+    }
+
+    function armArticleDrag(handleEl, e) {
+      if (!isAdminMode || !handleEl) return;
+      if (e && e.target && e.target.closest('button, a, input, select, textarea')) return;
+      const article = handleEl.closest('article');
+      if (!article) return;
+      article.setAttribute('draggable', 'true');
+      article.dataset.dragArmed = '1';
+    }
+
+    function disarmArticleDrag(el) {
+      const article = el?.closest?.('article');
+      if (!article) return;
+      article.setAttribute('draggable', 'false');
+      delete article.dataset.dragArmed;
+    }
+
+    window.addEventListener('mouseup', () => {
+      if (!draggingCardId && !draggingArtworkId) disarmAllArticleDrags();
+    }, true);
+
     function onCardDragStart(e, cardId) {
-      if (!isAdminMode || isInteractiveDragTarget(e.target)) { e.preventDefault(); return; }
+      if (!isAdminMode || e.currentTarget?.dataset?.dragArmed !== '1' || isInteractiveDragTarget(e.target)) {
+        e.preventDefault();
+        disarmArticleDrag(e.currentTarget);
+        return;
+      }
       draggingCardId = cardId;
       e.dataTransfer.effectAllowed = 'move';
       e.dataTransfer.setData('text/plain', 'card:' + cardId);
@@ -8310,10 +8645,15 @@
         showToast(uiMsg('已挪動角卡順序！', 'Card reordered!'), 'info');
       }
       draggingCardId = null;
+      disarmAllArticleDrags();
     }
 
     function onArtworkDragStart(e, artId) {
-      if (!isAdminMode || isInteractiveDragTarget(e.target)) { e.preventDefault(); return; }
+      if (!isAdminMode || e.currentTarget?.dataset?.dragArmed !== '1' || isInteractiveDragTarget(e.target)) {
+        e.preventDefault();
+        disarmArticleDrag(e.currentTarget);
+        return;
+      }
       draggingArtworkId = artId;
       e.dataTransfer.effectAllowed = 'move';
       e.dataTransfer.setData('text/plain', 'art:' + artId);
@@ -8349,6 +8689,7 @@
         showToast(uiMsg('已挪動作品順序！', 'Artwork reordered!'), 'info');
       }
       draggingArtworkId = null;
+      disarmAllArticleDrags();
     }
 
     function onReorderDragLeave(e) {
@@ -8358,6 +8699,7 @@
     function onReorderDragEnd(e) {
       draggingCardId = null;
       draggingArtworkId = null;
+      disarmAllArticleDrags();
       document.querySelectorAll('.reorder-dragging, .reorder-drop-target').forEach(el => {
         el.classList.remove('reorder-dragging', 'reorder-drop-target');
       });
@@ -8907,7 +9249,7 @@
         const mergedTextFiles = [];
         const seenFiles = new Set();
         for (const tf of getItemTextFiles(c)) {
-          const keyName = tf.fileName || tf.label || '';
+          const keyName = tf.id || `${tf.fileName || ''}::${tf.label || ''}`;
           if (keyName && seenFiles.has(keyName)) continue;
           if (keyName) seenFiles.add(keyName);
           const copy = { ...tf };
@@ -8940,8 +9282,8 @@
       const artworks = [];
       for (const a of ARTWORKS) {
         const ov = artworkTextOverrides[a.id] || {};
-        let mediaPath = a.mediaPath || '';
-        let mediaItems = cloneDeep(a.mediaItems || []);
+        let mediaItems = cloneDeep(Array.isArray(ov.meta?.mediaItems) ? ov.meta.mediaItems : (a.mediaItems || []));
+        let mediaPath = (mediaItems[0]?.path) || a.mediaPath || '';
         let fallbackPath = a.fallbackPath || '';
         if (Array.isArray(customArtworkGallery[a.id]) && customArtworkGallery[a.id].length > 0) {
           const newGallery = [];
@@ -9005,6 +9347,7 @@
       Object.keys(customImageBlobs).forEach(k => delete customImageBlobs[k]);
       Object.keys(customImageNames).forEach(k => delete customImageNames[k]);
       Object.keys(customTextFiles).forEach(k => delete customTextFiles[k]);
+      Object.keys(customTextFileBlobs).forEach(k => delete customTextFileBlobs[k]);
       Object.keys(customArtworkMediaUrls).forEach(k => delete customArtworkMediaUrls[k]);
       Object.keys(customArtworkMediaTypes).forEach(k => delete customArtworkMediaTypes[k]);
       Object.keys(customArtworkGallery).forEach(k => delete customArtworkGallery[k]);
@@ -9463,27 +9806,74 @@
 
       savedCardFiles.forEach(rec => {
         if (rec && rec.itemId && rec.blob) {
-          if (!customTextFiles[rec.itemId]) customTextFiles[rec.itemId] = [];
-          customTextFiles[rec.itemId].push({
-            label: rec.label,
-            ext: rec.ext,
-            fileName: rec.fileName,
-            customBlob: rec.blob
-          });
+          if (rec.key) customTextFileBlobs[rec.key] = rec.blob;
+          if (!Array.isArray(cardTextOverrides[rec.itemId]?.meta?.textFiles)) {
+            if (!customTextFiles[rec.itemId]) customTextFiles[rec.itemId] = [];
+            customTextFiles[rec.itemId].push({
+              id: rec.key || `${rec.itemId}_legacy_${customTextFiles[rec.itemId].length}`,
+              label: rec.label,
+              ext: rec.ext,
+              fileName: rec.fileName,
+              customBlob: rec.blob
+            });
+          }
         }
       });
 
+      const idbArtById = {};
       savedArtMedia.forEach(rec => {
         if (rec && rec.id && rec.blob) {
           const url = URL.createObjectURL(rec.blob);
           const mime = rec.mimeType || rec.blob.type || '';
+          const entry = { id: rec.id, url, fallbackPath: '', mime, name: rec.fileName || '' };
+          idbArtById[rec.id] = entry;
           if (rec.artId && rec.id.includes('__')) {
             if (!customArtworkGallery[rec.artId]) customArtworkGallery[rec.artId] = [];
-            customArtworkGallery[rec.artId].push({ id: rec.id, url, mime, name: rec.fileName || '' });
+            customArtworkGallery[rec.artId].push(entry);
           } else {
             customArtworkMediaUrls[rec.id] = url;
             customArtworkMediaTypes[rec.id] = mime;
           }
+        }
+      });
+
+      // 合併內建／預載圖與本地上傳多圖，並完整套用手動調整後的順序
+      ARTWORKS.forEach(art => {
+        const meta = artworkTextOverrides[art.id]?.meta;
+        const savedItems = Array.isArray(meta?.mediaItems) ? meta.mediaItems : null;
+        if (savedItems && savedItems.length > 0 && (Array.isArray(customArtworkGallery[art.id]) || savedItems.length > 1)) {
+          const rebuilt = [];
+          const seenIds = new Set();
+          savedItems.forEach((m, idx) => {
+            const sid = m.id || `${art.id}__${idx}`;
+            seenIds.add(sid);
+            if (idbArtById[sid]) {
+              rebuilt.push(idbArtById[sid]);
+            } else if (m.path) {
+              rebuilt.push({
+                id: sid,
+                url: safeUrl(m.path),
+                fallbackPath: m.fallbackPath || '',
+                mime: m.mime || '',
+                name: m.label || ''
+              });
+            }
+          });
+          (customArtworkGallery[art.id] || []).forEach(g => {
+            if (!seenIds.has(g.id)) rebuilt.push(g);
+          });
+          if (rebuilt.length > 0) {
+            customArtworkGallery[art.id] = rebuilt;
+            art.mediaItems = cloneDeep(savedItems);
+            if (savedItems[0]?.path) art.mediaPath = savedItems[0].path;
+          }
+        } else if (Array.isArray(customArtworkGallery[art.id]) && Array.isArray(meta?.galleryOrder) && meta.galleryOrder.length > 0) {
+          const rank = new Map(meta.galleryOrder.map((id, idx) => [id, idx]));
+          customArtworkGallery[art.id].sort((a, b) => {
+            const ra = rank.has(a.id) ? rank.get(a.id) : 999999;
+            const rb = rank.has(b.id) ? rank.get(b.id) : 999999;
+            return ra - rb;
+          });
         }
       });
 
